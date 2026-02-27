@@ -1,38 +1,32 @@
-public class MainClient {
+import java.util.Scanner;
 
+public class MainClient {
 
     public static void main(String[] args) {
 
+        Client client = new Client();
+        Scanner scanner = new Scanner(System.in);
 
         try {
-            // Creazione client
-            Client client = new Client();
 
+            System.out.println("Inserisci host:");
+            String host = scanner.nextLine();
 
-            // Connessione server
-            client.connetti("localhost", 5000);
+            client.connetti(host, 5000);
 
+            System.out.println("Inserisci messaggio:");
+            String messaggio = scanner.nextLine();
 
-            // Invio messaggio
-            client.scrivi("Ciao! Dal client");
+            client.scrivi(messaggio);
 
-
-            // Ricezione risposta
             String risposta = client.leggi();
             System.out.println("Il server dice: " + risposta);
 
-
-
-
-            // Chiusura connessione
-            client.chiudi();
-
-
         } catch (Exception e) {
-            System.out.println("Errore all'interno client");
+            System.out.println("Errore nel client: " + e.getMessage());
+        } finally {
+            client.chiudi();
+            scanner.close();
         }
     }
 }
-
-
-
